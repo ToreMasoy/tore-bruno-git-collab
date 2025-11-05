@@ -1,0 +1,28 @@
+meta {
+  name: News Articles
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://newsapi.org/v2/everything?q=Norge&from=2025-11-01&sortBy=publishedAt
+  body: none
+  auth: apikey
+}
+
+params:query {
+  q: Norge
+  from: 2025-11-01
+  sortBy: publishedAt
+}
+
+auth:apikey {
+  key: apiKey
+  value: {{news-api-key}}
+  placement: queryparams
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
